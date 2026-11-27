@@ -1,7 +1,7 @@
 <img src="assets/banner.svg" alt="Speedlab — slowed, sped up, pitch-lock, dan reverb audio langsung di browser" width="1200">
 
 <p align="center">
-  <a href="https://ikylewar.github.io/speedlab/"><strong>LANJUTKAN KE LIVE DEMO →</strong></a>
+  <a href="https://Ikyletwar.github.io/speedlab/"><strong>LANJUTKAN KE LIVE DEMO →</strong></a>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ Tidak ada `npm install`, tidak ada variabel lingkungan, tidak ada API key. Semua
 <details>
 <summary><strong>🌐 Memakai versi GitHub Pages</strong></summary>
 
-Buka <https://ikylewar.github.io/speedlab/> di browser apa pun. Tidak perlu mengunduh apa pun: halaman dan asetnya sudah disajikan sebagai situs statis.
+Buka <https://Ikyletwar.github.io/speedlab/> di browser apa pun. Tidak perlu mengunduh apa pun: halaman dan asetnya sudah disajikan sebagai situs statis.
 
 </details>
 
@@ -463,7 +463,7 @@ Repository: [`Ikyletwar/speedlab`](https://github.com/Ikyletwar/speedlab) · Bra
 | 4. Push | `git push origin main` |
 | 5. Deploy | Pages otomatis rebuild dari branch `main`, root folder |
 
-URL produksi: **<https://ikylewar.github.io/speedlab/>**
+URL produksi: **<https://Ikyletwar.github.io/speedlab/>**
 
 Untuk memeriksa status Pages lewat CLI:
 
@@ -590,6 +590,6 @@ Laporan bug sebaiknya menyertakan: browser + versi, format & durasi berkas, mode
 
 <p align="center">
   <strong>Speedlab</strong> · Dibuat untuk slowed, sped up, dan segala tempo di antaranya.<br>
-  <a href="https://ikylewar.github.io/speedlab/">Live demo</a> ·
+  <a href="https://Ikyletwar.github.io/speedlab/">Live demo</a> ·
   <a href="https://github.com/Ikyletwar/speedlab">Repository</a>
 </p>
