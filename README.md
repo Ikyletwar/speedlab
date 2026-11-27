@@ -540,7 +540,7 @@ Ya. Buka `index.html` dari disk, atau hosting statis lokal. Semua aset tersimpan
 <details>
 <summary><strong>Mengapa MP3 320 kbps tidak otomatis dipilih?</strong></summary>
 
- default adalah `192 kbps` sebagai keseimbangan ukuran dan kualitas. Pilih `320 kbps` untuk hasil final jika ukuran berkas bukan masalah.
+Default adalah `192 kbps` sebagai keseimbangan ukuran dan kualitas. Pilih `320 kbps` untuk hasil final jika ukuran berkas bukan masalah.
 
 </details>
 
