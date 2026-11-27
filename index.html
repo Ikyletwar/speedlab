@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Ubah kecepatan audio apa pun — slowed, speed up, atau pitch tetap — lalu unduh hasilnya. Berjalan sepenuhnya di browser.">
+  <title>Speedlab — Slowed, Speed Up & Unduh Audio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#studio">Lewati ke studio</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="S/ Speedlab — kembali ke atas">
+        <span class="brand-mark">S/</span>
+        <span>Speedlab</span>
+      </a>
+      <p class="topbar-note">Audio tetap di perangkatmu <span class="dot" aria-hidden="true"></span> Tanpa unggah ke server</p>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow reveal">SPEEDLAB / ALAT AUDIO 001</p>
+      <h1 class="reveal" id="hero-title">Musikmu,<br><em>di tempo mana pun.</em></h1>
+      <div class="hero-foot reveal">
+        <p class="lede">Pelambat, percepat, atau ubah tempo tanpa menggeser nada. Dengarkan hasilnya, lalu unduh langsung. MP3, WAV, M4A, OGG — semua bisa.</p>
+        <p class="hero-index" aria-hidden="true">01 — 03</p>
+      </div>
+    </section>
+
+    <section class="studio wrap" id="studio" aria-labelledby="studio-title">
+      <div class="section-head reveal">
+        <h2 id="studio-title">Ruang kerja</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+        <p class="section-meta">Pilih berkas <span aria-hidden="true">→</span> atur <span aria-hidden="true">→</span> unduh</p>
+      </div>
+
+      <div class="studio-grid reveal">
+        <!-- DECK -->
+        <div class="deck">
+          <div class="deck-head">
+            <span class="deck-label">DECK / 01</span>
+            <span class="deck-status" id="deck-status" aria-live="polite">Menunggu berkas</span>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.webm,.opus" hidden>
+            <button type="button" class="dropzone-button" id="pick-file">
+              <span class="drop-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+              </span>
+              <strong>Taruh audio di sini</strong>
+              <span>atau klik untuk memilih berkas</span>
+            </button>
+            <p class="drop-hint">MP3 · WAV · M4A · OGG · FLAC · WebM</p>
+          </div>
+
+          <div class="stage" id="stage" hidden>
+            <div class="file-row">
+              <div class="file-meta">
+                <span class="file-name" id="file-name" title="">—</span>
+                <span class="file-sub" id="file-sub">—</span>
+              </div>
+              <button type="button" class="text-button" id="change-file">Ganti berkas</button>
+            </div>
+
+            <div class="wave-frame">
+              <canvas id="waveform" role="img" aria-label="Visualisasi gelombang audio"></canvas>
+              <div class="wave-empty" id="wave-empty">Menyiapkan gelombang…</div>
+            </div>
+            <div class="wave-legend">
+              <span><i class="legend-line legend-original" aria-hidden="true"></i> Asli</span>
+              <span><i class="legend-line legend-result" aria-hidden="true"></i> Hasil</span>
+              <span class="legend-note" id="wave-note">Klik gelombang untuk memindah posisi</span>
+            </div>
+
+            <div class="transport">
+              <button type="button" class="play-button" id="play-button" aria-label="Putar pratinjau">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.2v14H7zm6.8 0H17v14h-3.2z"/></svg>
+                <span id="play-label">Putar</span>
+              </button>
+              <button type="button" class="icon-button" id="stop-button" aria-label="Hentikan pratinjau">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>
+              </button>
+              <div class="time-readout" aria-live="off">
+                <span id="time-current">0:00</span>
+                <span class="time-sep" aria-hidden="true">/</span>
+                <span id="time-total">0:00</span>
+              </div>
+              <label class="volume" for="volume">
+                <span class="sr-only">Volume pratinjau</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 9.5a4 4 0 0 1 0 5"/></svg>
+                <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume pratinjau">
+              </label>
+            </div>
+            <p class="render-note" id="render-note" aria-live="polite">Siap diputar.</p>
+          </div>
+        </div>
+
+        <!-- CONSOLE -->
+        <fieldset class="console" id="console" disabled>
+          <legend class="sr-only">Kontrol kecepatan dan unduhan</legend>
+
+          <div class="console-block">
+            <div class="block-head">
+              <label for="speed-number">Kecepatan</label>
+              <span class="block-tag" id="speed-tag">NORMAL</span>
+            </div>
+            <div class="speed-display">
+              <output id="speed-output" for="speed range">1.00</output><span class="speed-unit">×</span>
+            </div>
+            <div class="slider-row">
+              <button type="button" class="step-button" id="speed-down" aria-label="Kurangi kecepatan 0,05 kali">−</button>
+              <input type="range" id="speed" min="0.5" max="2" step="0.01" value="1" aria-label="Kecepatan audio, kali lipat">
+              <button type="button" class="step-button" id="speed-up" aria-label="Tambah kecepatan 0,05 kali">+</button>
+            </div>
+            <div class="speed-foot">
+              <div class="number-field">
+                <input type="number" id="speed-number" min="0.5" max="2" step="0.01" value="1" inputmode="decimal" aria-label="Nilai kecepatan tepat">
+                <span aria-hidden="true">×</span>
+              </div>
+              <p class="duration-hint" id="duration-hint">Durasi akhir —</p>
+            </div>
+          </div>
+
+          <div class="console-block">
+            <p class="block-title">Preset cepat</p>
+            <div class="presets" id="presets">
+              <button type="button" data-speed="0.5" data-reverb="0">0.5× <span>Very slow</span></button>
+              <button type="button" data-speed="0.7" data-reverb="28">0.7× <span>Slowed + reverb</span></button>
+              <button type="button" data-speed="1" data-reverb="0" class="active">1.0× <span>Normal</span></button>
+              <button type="button" data-speed="1.3" data-reverb="0">1.3× <span>Sped up</span></button>
+              <button type="button" data-speed="1.6" data-reverb="0">1.6× <span>Nightcore</span></button>
+            </div>
+          </div>
+
+          <div class="console-block pair">
+            <div class="field">
+              <p class="block-title" id="mode-label">Nada</p>
+              <div class="segment" role="radiogroup" aria-labelledby="mode-label">
+                <label><input type="radio" name="mode" value="follow" checked><span>Ikut kecepatan</span></label>
+                <label><input type="radio" name="mode" value="keep"><span>Tetap sama</span></label>
+              </div>
+              <p class="field-hint" id="mode-hint">Khas slowed &amp; nightcore: nada turun saat lambat, naik saat cepat.</p>
+              <p class="field-hint field-hint-alt" hidden id="mode-hint-alt">Tempo berubah, nada dipertahankan lewat phase vocoder. Proses ini lebih lama.</p>
+            </div>
+            <div class="field">
+              <div class="block-head">
+                <label for="reverb">Reverb</label>
+                <output class="mini-output" id="reverb-output" for="reverb">0%</output>
+              </div>
+              <input type="range" id="reverb" min="0" max="100" step="1" value="0" aria-label="Jumlah reverb">
+              <p class="field-hint">25–40% memberi kesan slowed + reverb.</p>
+            </div>
+          </div>
+
+          <div class="console-block export-block">
+            <div class="export-head">
+              <div>
+                <p class="block-title">Format unduhan</p>
+                <div class="segment compact" role="radiogroup" aria-label="Format unduhan">
+                  <label><input type="radio" name="format" value="mp3" checked><span>MP3</span></label>
+                  <label><input type="radio" name="format" value="wav"><span>WAV</span></label>
+                </div>
+              </div>
+              <div class="field bitrate-field" id="bitrate-field">
+                <label class="block-title" for="bitrate">Bitrate</label>
+                <select id="bitrate">
+                  <option value="128">128 kbps</option>
+                  <option value="192" selected>192 kbps</option>
+                  <option value="320">320 kbps</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="download-button" id="download-button" disabled>
+              <span id="download-label">Proses &amp; unduh</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+            </button>
+            <p class="export-note" id="export-note" aria-live="polite">Hasil diproses di browser, lalu langsung diunduh.</p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="notes wrap reveal" aria-labelledby="notes-title">
+      <div class="section-head">
+        <h2 id="notes-title">Tiga langkah</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+      <ol class="steps">
+        <li><span>01</span><h3>Masukkan audio</h3><p>Seret berkas ke deck atau pilih dari perangkat. Audio didekode di browser, tidak dikirim ke mana pun.</p></li>
+        <li><span>02</span><h3>Atur tempo</h3><p>Geser slider atau pakai preset. Putar pratinjau untuk mendengar hasil sebelum mengunduh.</p></li>
+        <li><span>03</span><h3>Unduh hasil</h3><p>Pilih MP3 atau WAV. Berkas selesai dibuat dalam beberapa detik, langsung masuk folder unduhanmu.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Speedlab</span>
+      <span>Dibuat untuk slowed, sped up, dan segala tempo di antaranya.</span>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">Aktifkan JavaScript untuk memakai Speedlab.</p></noscript>
+  <script src="vendor/lame.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

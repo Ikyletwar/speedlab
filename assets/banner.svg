@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Speedlab — musikmu, di tempo mana pun</title>
+  <desc id="desc">Spanduk editorial dengan gelombang audio beranimasi, palet kertas hangat dan aksen merah bata.</desc>
+  <style>
+    .bar { transform-box: fill-box; transform-origin: center bottom; animation: pulse 1.6s cubic-bezier(.22,1,.36,1) infinite alternate; }
+    .accent { transform-origin: left center; animation: draw 2.4s cubic-bezier(.22,1,.36,1) both; }
+    .scan { animation: scan 6s linear infinite; }
+    @keyframes pulse { from { transform: scaleY(.32); opacity: .55; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes scan { from { transform: translateX(-140px); } to { transform: translateX(1240px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bar, .accent, .scan { animation: none !important; }
+      .bar { transform: none; opacity: 1; }
+      .accent { transform: none; }
+    }
+  </style>
+  <rect width="1200" height="300" fill="#f4f1ea"/>
+  <g stroke="#d6d0c4" stroke-width="1" opacity=".65">
+    <path d="M0 74H1200M0 149H1200M0 224H1200"/>
+    <path d="M64 0V300M300 0V300M536 0V300M772 0V300M1008 0V300"/>
+  </g>
+  <rect class="scan" x="0" y="0" width="140" height="300" fill="#171817" opacity=".035"/>
+  <rect x="64" y="58" width="76" height="76" fill="#171817"/>
+  <text x="80" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700" fill="#f7f5f0">S/</text>
+  <text x="172" y="132" font-family="Georgia, 'Iowan Old Style', serif" font-size="76" font-weight="700" letter-spacing="-2" fill="#171817">SPEEDLAB</text>
+  <text x="176" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2.5" fill="#66645f">SLOWED · SPED UP · PITCH-LOCK · REVERB</text>
+  <rect class="accent" x="172" y="205" width="356" height="3" fill="#c64f2e"/>
+  <text x="176" y="263" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.4" fill="#66645f">NO UPLOAD · NO BUILD · JUST WEB AUDIO</text>
+  <g>
+    <text x="720" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="2" fill="#66645f">WAVEFORM / LIVE</text>
+    <g fill="#c64f2e">
+      <rect class="bar" x="720" y="150" width="7" height="40" style="animation-delay:-.10s"/>
+      <rect class="bar" x="735" y="126" width="7" height="64" style="animation-delay:-.25s"/>
+      <rect class="bar" x="750" y="104" width="7" height="86" style="animation-delay:-.40s"/>
+      <rect class="bar" x="765" y="138" width="7" height="52" style="animation-delay:-.55s"/>
+      <rect class="bar" x="780" y="82"  width="7" height="108" style="animation-delay:-.70s"/>
+      <rect class="bar" x="795" y="60"  width="7" height="130" style="animation-delay:-.85s"/>
+      <rect class="bar" x="810" y="112" width="7" height="78" style="animation-delay:-1.00s"/>
+      <rect class="bar" x="825" y="94"  width="7" height="96" style="animation-delay:-1.15s"/>
+      <rect class="bar" x="840" y="132" width="7" height="58" style="animation-delay:-1.30s"/>
+      <rect class="bar" x="855" y="70"  width="7" height="120" style="animation-delay:-1.45s"/>
+      <rect class="bar" x="870" y="46"  width="7" height="144" style="animation-delay:-.05s"/>
+      <rect class="bar" x="885" y="102" width="7" height="88" style="animation-delay:-.20s"/>
+      <rect class="bar" x="900" y="122" width="7" height="68" style="animation-delay:-.35s"/>
+      <rect class="bar" x="915" y="78"  width="7" height="112" style="animation-delay:-.50s"/>
+      <rect class="bar" x="930" y="56"  width="7" height="134" style="animation-delay:-.65s"/>
+      <rect class="bar" x="945" y="116" width="7" height="74" style="animation-delay:-.80s"/>
+      <rect class="bar" x="960" y="88"  width="7" height="102" style="animation-delay:-.95s"/>
+      <rect class="bar" x="975" y="142" width="7" height="48" style="animation-delay:-1.10s"/>
+      <rect class="bar" x="990" y="108" width="7" height="82" style="animation-delay:-1.25s"/>
+      <rect class="bar" x="1005" y="74" width="7" height="116" style="animation-delay:-1.40s"/>
+      <rect class="bar" x="1020" y="128" width="7" height="62" style="animation-delay:-.15s"/>
+      <rect class="bar" x="1035" y="96"  width="7" height="94" style="animation-delay:-.30s"/>
+      <rect class="bar" x="1050" y="64"  width="7" height="126" style="animation-delay:-.45s"/>
+      <rect class="bar" x="1065" y="118" width="7" height="72" style="animation-delay:-.60s"/>
+      <rect class="bar" x="1080" y="86"  width="7" height="104" style="animation-delay:-.75s"/>
+      <rect class="bar" x="1095" y="146" width="7" height="44" style="animation-delay:-.90s"/>
+      <rect class="bar" x="1110" y="110" width="7" height="80" style="animation-delay:-1.05s"/>
+      <rect class="bar" x="1125" y="134" width="7" height="56" style="animation-delay:-1.20s"/>
+    </g>
+    <path d="M716 190H1144" stroke="#171817" stroke-width="1"/>
+    <text x="720" y="265" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1" fill="#66645f">0.50× — 2.00× · 0.01 STEP</text>
+  </g>
+</svg>

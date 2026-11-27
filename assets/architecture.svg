@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">Alur pemrosesan audio Speedlab</title>
+  <desc id="desc">Diagram alur dari berkas audio, dekode, dua mode tempo, reverb, encoder, hingga unduhan.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#66645f"/>
+    </marker>
+  </defs>
+  <style>
+    .flow { fill: none; stroke: #c64f2e; stroke-width: 2; stroke-dasharray: 7 7; animation: dash 2.2s linear infinite; marker-end: url(#arrow); }
+    .node { fill: #f7f5f0; stroke: #171817; stroke-width: 1.4; }
+    .node-dark { fill: #171817; stroke: #171817; stroke-width: 1.4; }
+    .num { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c64f2e; letter-spacing: 1.5px; }
+    .label { font: 600 18px 'Segoe UI', Arial, sans-serif; fill: #171817; }
+    .sub { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #66645f; }
+    .light { fill: #f7f5f0; }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; stroke-dasharray: none; } }
+  </style>
+  <rect width="1200" height="560" fill="#f4f1ea"/>
+  <text x="48" y="52" class="num">PIPELINE / 01—08</text>
+  <text x="48" y="86" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#171817">Dari berkas ke unduhan, tanpa server.</text>
+
+  <g>
+    <rect class="node" x="48" y="128" width="240" height="96"/>
+    <text class="num" x="66" y="154">01 / INPUT</text>
+    <text class="label" x="66" y="183">Berkas audio</text>
+    <text class="sub" x="66" y="207">klik atau drag &amp; drop</text>
+  </g>
+  <g>
+    <rect class="node" x="480" y="128" width="240" height="96"/>
+    <text class="num" x="498" y="154">02 / DECODE</text>
+    <text class="label" x="498" y="183">decodeAudioData()</text>
+    <text class="sub" x="498" y="207">ArrayBuffer → AudioBuffer</text>
+  </g>
+  <g>
+    <rect class="node-dark" x="912" y="128" width="240" height="96"/>
+    <text class="num light" x="930" y="154" style="fill:#e87045">03 / STATE</text>
+    <text class="label light" x="930" y="183">AudioBuffer asli</text>
+    <text class="sub light" x="930" y="207" opacity=".78">44.1 kHz · stereo/mono</text>
+  </g>
+
+  <g>
+    <rect class="node" x="480" y="292" width="240" height="96"/>
+    <text class="num" x="498" y="318">04A / IKUT</text>
+    <text class="label" x="498" y="347">Resampling</text>
+    <text class="sub" x="498" y="371">playbackRate = speed</text>
+  </g>
+  <g>
+    <rect class="node" x="912" y="292" width="240" height="96"/>
+    <text class="num" x="930" y="318">04B / TETAP</text>
+    <text class="label" x="930" y="347">Phase vocoder</text>
+    <text class="sub" x="930" y="371">FFT 1024 · hop 128/128÷speed</text>
+  </g>
+
+  <g>
+    <rect class="node" x="480" y="432" width="672" height="88"/>
+    <text class="num" x="498" y="458">05 / RENDER</text>
+    <text class="label" x="498" y="487">OfflineAudioContext</text>
+    <text class="sub" x="742" y="487">dry gain + convolver → wet gain</text>
+  </g>
+
+  <path class="flow" d="M288 176H470"/>
+  <path class="flow" d="M720 176H902"/>
+  <path class="flow" d="M1032 224V276H1032"/>
+  <path class="flow" d="M1032 276H600V282"/>
+  <path class="flow" d="M600 388V422"/>
+  <path class="flow" d="M1032 388V422"/>
+
+  <g>
+    <rect class="node-dark" x="48" y="432" width="360" height="88"/>
+    <text class="num light" x="66" y="458" style="fill:#e87045">06 / ENCODE</text>
+    <text class="label light" x="66" y="487">WAV PCM16 · MP3 lamejs</text>
+    <text class="sub light" x="66" y="507" opacity=".78">128 / 192 / 320 kbps</text>
+  </g>
+  <path class="flow" d="M480 476H418"/>
+
+  <text x="48" y="548" class="sub">Pratinjau realtime memakai jalur 03 → 04A langsung; jalur 04B dirender ulang saat pengaturan berubah.</text>
+</svg>
